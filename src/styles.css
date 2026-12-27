@@ -530,7 +530,19 @@ textarea {
   font-weight: 700;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
+  min-width: 0;
+}
+.topbar-char-name > span:first-child {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.topbar-char-name .pill {
+  min-width: 0;
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .topbar-char-sub {
   font-size: 12px;
@@ -1470,30 +1482,67 @@ textarea {
   }
   .chat-topbar {
     height: auto;
-    min-height: 54px;
-    padding: calc(6px + env(safe-area-inset-top)) 10px 6px;
+    min-height: 52px;
+    padding: calc(6px + env(safe-area-inset-top)) 8px 6px;
     gap: 6px;
   }
+  .topbar-left {
+    gap: 7px;
+    flex: 1;
+    min-width: 0;
+  }
+  .topbar-char-name {
+    font-size: 14px;
+    gap: 5px;
+  }
+  .topbar-char-name .pill {
+    max-width: 118px;
+    font-size: 10.5px !important;
+    padding: 2px 6px !important;
+  }
   .topbar-char-sub {
-    max-width: 165px;
-    font-size: 11px;
-  }
-  .topbar-right .pill {
-    padding: 4px 7px;
-  }
-  .topbar-right .pill span:last-child {
-    max-width: 74px !important;
+    max-width: 185px;
     font-size: 10.5px;
   }
+  .topbar-right {
+    gap: 3px;
+  }
+  .topbar-right .pill {
+    padding: 5px 7px;
+  }
+  .topbar-right .pill span:last-child {
+    display: none;
+  }
   .chat-canvas {
-    padding: 14px 10px 20px;
+    padding: 12px 10px 18px;
   }
   .chat-feed {
-    gap: 12px;
+    gap: 10px;
   }
   .msg-card {
-    padding: 13px 14px;
+    padding: 11px 13px;
     border-radius: 12px;
+  }
+  .msg-header {
+    margin-bottom: 7px;
+  }
+  .msg-author-name {
+    font-size: 12.5px;
+  }
+  .font-sm .rp-prose {
+    font-size: 12.5px;
+    line-height: 1.7;
+  }
+  .font-md .rp-prose {
+    font-size: 13.5px;
+    line-height: 1.76;
+  }
+  .font-lg .rp-prose {
+    font-size: 15px;
+    line-height: 1.84;
+  }
+  .rp-paragraph {
+    margin-bottom: 9px;
   }
   .msg-card.user {
     margin-left: 16px;
@@ -1502,7 +1551,7 @@ textarea {
     opacity: 0.72;
   }
   .composer-wrap {
-    padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
+    padding: 7px 10px calc(10px + env(safe-area-inset-bottom));
   }
   .composer-toolbar {
     margin-bottom: 6px;
@@ -1520,7 +1569,11 @@ textarea {
   }
   .composer-textarea {
     font-size: 16px;
-    min-height: 42px;
+    min-height: 38px;
+    line-height: 1.45;
+  }
+  .composer-textarea::placeholder {
+    font-size: 13px;
   }
   .composer-hint {
     font-size: 10.5px;

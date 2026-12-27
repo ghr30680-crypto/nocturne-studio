@@ -982,7 +982,12 @@ export async function clientStreamChatTurn(
 
   if (!upstream.ok) {
     const errText = await upstream.text().catch(() => '');
-    callbacks.onError?.(`AI 응답 오류 (${upstream.status}): ${errText.slice(0, 240)}`);
+    let hint = '';
+    if (upstream.status === 401) hint = ' (API 키를 확인해 주세요)';
+    if (upstream.status === 402)
+      hint = ' (OpenRouter 크레딧이 부족합니다. :nitro를 떼거나 크레딧을 충전해 주세요)';
+    if (upstream.status === 404) hint = ' (모델 ID를 확인해 주세요)';
+    callbacks.onError?.(`AI 응답 오류 (${upstream.status})${hint}: ${errText.slice(0, 220)}`);
     return;
   }
 
