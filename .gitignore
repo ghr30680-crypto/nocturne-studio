@@ -1,0 +1,16 @@
+# Dependencies & Build
+node_modules/
+dist/
+
+# Private User Data (NEVER commit personal chats, characters, avatars, API keys, or auth!)
+data/
+bin/
+*.log
+.env
+.env.local
+.env.*.local
+!.env.pages
+
+# OS / Editor
+.DS_Store
+Thumbs.db
